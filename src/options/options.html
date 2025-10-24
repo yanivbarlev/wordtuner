@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Polish Options</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Text Polish Settings</h1>
+
+        <section class="api-keys">
+            <h2>API Keys</h2>
+            <div class="input-group">
+                <label for="groqApiKey">Groq API Key:</label>
+                <input type="password" id="groqApiKey" placeholder="Enter your Groq API Key">
+            </div>
+            <div class="input-group">
+                <label for="openaiApiKey">OpenAI API Key:</label>
+                <input type="password" id="openaiApiKey" placeholder="Enter your OpenAI API Key (Fallback)">
+            </div>
+            <button id="saveButton">Save API Keys</button>
+            <p id="statusMessage" class="status-message"></p>
+            <button id="resetButton" class="reset-button">Reset to Default</button>
+        </section>
+
+        <section class="info">
+            <h2>Usage Information</h2>
+            <p>API keys are stored locally in your browser and are never transmitted or shared.</p>
+            <p>Get your Groq API Key from <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></p>
+            <p>Get your OpenAI API Key from <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a></p>
+        </section>
+
+    </div>
+    <script src="options.js"></script>
+</body>
+</html> 

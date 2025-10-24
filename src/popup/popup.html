@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Polish</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Text Polish</h1>
+        <textarea id="inputText" placeholder="Enter text here..."></textarea>
+        <div id="charCount">0 characters</div>
+        <div class="controls">
+            <select id="styleSelect">
+                <option value="polish">Polish</option>
+                <option value="formal">Formal</option>
+                <option value="casual">Casual</option>
+                <option value="concise">Concise</option>
+                <option value="elaborate">Elaborate</option>
+                <option value="professional">Professional</option>
+                <option value="creative">Creative</option>
+            </select>
+            <button id="enhanceButton">Enhance</button>
+            <button id="explainButton">Explain</button>
+            <span class="shortcut-hint">(Enter to Enhance)</span>
+        </div>
+        <div class="translation-controls">
+            <select id="languageSelect">
+                <option value="spanish">Spanish</option>
+                <option value="french">French</option>
+                <option value="german">German</option>
+                <option value="italian">Italian</option>
+                <option value="portuguese">Portuguese</option>
+                <option value="chinese">Chinese (Simplified)</option>
+                <option value="japanese">Japanese</option>
+                <option value="korean">Korean</option>
+                <option value="arabic">Arabic</option>
+                <option value="russian">Russian</option>
+                <option value="dutch">Dutch</option>
+                <option value="swedish">Swedish</option>
+                <option value="norwegian">Norwegian</option>
+                <option value="danish">Danish</option>
+                <option value="finnish">Finnish</option>
+                <option value="polish">Polish</option>
+                <option value="czech">Czech</option>
+                <option value="hungarian">Hungarian</option>
+                <option value="romanian">Romanian</option>
+                <option value="greek">Greek</option>
+                <option value="turkish">Turkish</option>
+                <option value="hindi">Hindi</option>
+                <option value="bengali">Bengali</option>
+                <option value="urdu">Urdu</option>
+                <option value="tamil">Tamil</option>
+                <option value="telugu">Telugu</option>
+                <option value="marathi">Marathi</option>
+                <option value="gujarati">Gujarati</option>
+                <option value="kannada">Kannada</option>
+                <option value="malayalam">Malayalam</option>
+                <option value="thai">Thai</option>
+                <option value="vietnamese">Vietnamese</option>
+                <option value="indonesian">Indonesian</option>
+                <option value="malay">Malay</option>
+                <option value="hebrew">Hebrew</option>
+                <option value="swahili">Swahili</option>
+                <option value="hausa">Hausa</option>
+                <option value="yoruba">Yoruba</option>
+                <option value="amharic">Amharic</option>
+            </select>
+            <button id="translateButton">Translate</button>
+        </div>
+        <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+        <div id="statusMessageArea">
+            <!-- Status messages will be displayed here -->
+        </div>
+        <div id="resultsArea">
+            <!-- Enhanced text variations will be displayed here -->
+        </div>
+        <div id="explanationArea" style="display: none;">
+            <!-- Text explanations will be displayed here -->
+        </div>
+        <div id="translationArea" style="display: none;">
+            <!-- Text translations will be displayed here -->
+        </div>
+        <p class="shortcut-hint-copy">(Ctrl+Enter to Copy First Result)</p>
+        <div class="footer">
+            <a href="#" id="optionsLink">Settings</a>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html> 

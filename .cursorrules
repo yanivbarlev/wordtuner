@@ -1,0 +1,198 @@
+# Text Polish Chrome Extension - Cursor AI Rules
+
+## Project Overview
+This is a Chrome Extension (Manifest V3) that enhances text using AI APIs. The extension allows users to polish and rewrite text in various styles.
+
+## Tech Stack
+- Chrome Extension Manifest V3
+- Vanilla JavaScript (ES6+)
+- CSS3 with modern features
+- Chrome APIs (storage, contextMenus, commands)
+- Groq API (primary) / OpenAI API (fallback)
+- No external UI frameworks (keep it lightweight)
+
+## Code Style Guidelines
+
+### JavaScript
+- Use ES6+ features (const/let, arrow functions, async/await)
+- Prefer async/await over promises chains
+- Use descriptive variable names
+- Add JSDoc comments for all functions
+- Handle errors gracefully with try-catch blocks
+- Use early returns to reduce nesting
+
+### CSS
+- Use CSS custom properties for theming
+- Follow BEM naming convention for classes
+- Mobile-first responsive design not needed (extension popup has fixed size)
+- Use CSS Grid or Flexbox for layouts
+- Smooth transitions for better UX
+
+### File Organization
+```
+src/
+├── background/      # Service worker
+├── content/         # Content scripts
+├── popup/          # Popup UI files
+├── api/            # API integration
+└── utils/          # Shared utilities
+```
+
+## Chrome Extension Specific Rules
+
+### Manifest V3 Requirements
+- Use service workers, not background pages
+- Use chrome.action, not chrome.browserAction
+- Declare all permissions explicitly
+- Use chrome.storage.local for persistence
+- Follow Content Security Policy restrictions
+
+### API Integration
+- Always validate API keys before making requests
+- Implement exponential backoff for retries
+- Cache responses when appropriate
+- Handle rate limits gracefully
+- Never expose API keys in code
+
+### Security
+- Sanitize all user inputs
+- Use chrome.storage for sensitive data
+- Never use eval() or inline scripts
+- Validate messages between contexts
+- Follow principle of least privilege for permissions
+
+## Common Patterns
+
+### Storage Access Pattern
+```javascript
+// Always use async/await with chrome.storage
+const getStoredData = async (key) => {
+  const data = await chrome.storage.local.get([key]);
+  return data[key] || null;
+};
+```
+
+### API Request Pattern
+```javascript
+// Always include error handling and retries
+const makeAPIRequest = async (text, style) => {
+  const maxRetries = 3;
+  let attempt = 0;
+  
+  while (attempt < maxRetries) {
+    try {
+      const response = await fetch(endpoint, options);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      attempt++;
+      if (attempt === maxRetries) throw error;
+      await sleep(Math.pow(2, attempt) * 1000); // Exponential backoff
+    }
+  }
+};
+```
+
+### Message Passing Pattern
+```javascript
+// Always validate message source and data
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (!sender.tab) return; // Ignore if not from content script
+  
+  if (request.action === 'enhanceText') {
+    handleEnhancement(request.data)
+      .then(sendResponse)
+      .catch(error => sendResponse({ error: error.message }));
+    return true; // Keep channel open for async response
+  }
+});
+```
+
+## Feature Implementation Guidelines
+
+### Text Enhancement
+- Strip unnecessary whitespace before processing
+- Preserve original formatting markers when possible
+- Limit response variations to 3 for better UX
+- Show character count for long texts
+- Implement proper text truncation for preview
+
+### UI/UX Guidelines
+- Show loading states during API calls
+- Provide clear error messages
+- Use tooltips for keyboard shortcuts
+- Implement smooth transitions
+- Keep popup size at 400x500px
+- Use system fonts for better performance
+
+### Error Handling
+- Never show raw error messages to users
+- Log errors for debugging but don't expose internals
+- Provide actionable error messages
+- Implement fallback behaviors
+- Show retry options when appropriate
+
+## Testing Approach
+- Test on multiple websites
+- Test with various text lengths
+- Test API failures and recovery
+- Test keyboard shortcuts on Mac/Windows
+- Verify storage persistence
+- Check memory usage for long-running sessions
+
+## Performance Guidelines
+- Lazy load non-critical resources
+- Debounce user inputs
+- Use chrome.storage efficiently (batch operations)
+- Minimize popup startup time (<200ms)
+- Optimize icon sizes
+- Remove console.logs in production
+
+## Common Pitfalls to Avoid
+1. Don't use innerHTML with user content (XSS risk)
+2. Don't store API keys in plain text
+3. Don't make synchronous storage calls
+4. Don't forget to handle offline scenarios
+5. Don't use deprecated Chrome APIs
+6. Don't exceed Chrome's storage quotas
+7. Don't forget to validate manifest.json
+
+## Debugging Tips
+- Use Chrome DevTools for popup debugging
+- Check service worker logs in chrome://extensions
+- Use chrome.runtime.lastError for error details
+- Monitor API usage to avoid rate limits
+- Test with slow network conditions
+
+## Git Commit Message Format
+```
+type: subject
+
+body (optional)
+
+Types: feat, fix, docs, style, refactor, test, chore
+```
+
+## When Asked to Generate Code
+1. Always include error handling
+2. Add appropriate comments
+3. Follow the patterns defined above
+4. Consider edge cases
+5. Optimize for performance
+6. Ensure Manifest V3 compatibility
+7. Include necessary permissions in manifest
+8. Automatically rebuild the extension after any code changes.
+
+## API Response Handling
+- Parse variations from AI responses
+- Handle malformed responses gracefully
+- Implement timeout handling (max 30s)
+- Show partial results if available
+- Cache successful responses temporarily
+
+## Remember
+- This is a productivity tool - prioritize speed and reliability
+- Keep the UI simple and intuitive
+- Respect user privacy - minimal data collection
+- Follow Chrome Web Store policies
+- Make it work offline when possible (cached responses)

@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+env.loocal
+
+# API Keys and secrets
+config/secrets.js
+dev-keys.js
+api-keys.txt
+secrets.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+
+# Private notes and docs with sensitive info
+*private*
+*secret*
+SECURITY_IMPROVEMENTS.md
+Key Security Implementation Guide.ts
+push-to-github.bat
+
+# Chrome extension packaging
+*.zip
+*.crx
+*.pem
+
+# Screenshot files (may contain sensitive info)
+Screenshot*.png 

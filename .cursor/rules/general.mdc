@@ -1,0 +1,6 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+Remember to always execute the commands I can run, including builds, tests, and development server starts. 
